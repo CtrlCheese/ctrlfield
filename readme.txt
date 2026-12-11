@@ -1,33 +1,40 @@
 === CtrlField ===
 Contributors: ctrlcheese
-Tags: custom fields, custom post types, taxonomies, acf, developer
+Tags: custom fields, custom post types, taxonomy, acf, meta box
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Code-first custom fields, custom post types and taxonomies for WordPress. Define everything in PHP — versionable, testable, no database lock-in.
+Build custom fields, post types and taxonomies from the WordPress admin — no code required. Developers can also define everything in PHP.
 
 == Description ==
 
-**CtrlField** is a code-first toolkit for structured content in WordPress. You define your custom fields, custom post types and taxonomies in plain PHP — so your content model lives in your repository, is reviewed in pull requests, and deploys with your code. No clicking through admin screens, no configuration trapped in the database.
+**CtrlField** is a toolkit for structured content in WordPress. Install it, activate it, and build your content model straight from the admin: create field groups, custom post types and taxonomies through a visual builder — no code required, nothing to configure in a file first.
 
-It is built for developers who want the ergonomics of a modern framework (a fluent field API, Blade templating, a typed REST layer) while staying fully native to WordPress.
+Everything you build is stored in WordPress and ready to use. Field values are saved in standard post, term, user and options meta, so your data stays usable even without the plugin.
 
-= Why code-first? =
+Prefer code? CtrlField is also fully code-first. Developers can define the exact same field groups, post types and taxonomies in plain PHP — versionable in Git, reviewable in pull requests, deployed with your code — using a fluent field API, Blade templating and a typed REST layer. Use the admin, use code, or mix both.
 
-* **Versionable** — your whole content model is in Git. Diff it, review it, roll it back.
+= Build it in the admin (no code) =
+
+* **Visual Builder** — create a new content model (post type, taxonomies and a field group) in a few guided steps.
+* **Field Groups editor** — add and arrange fields in the admin: text, textarea, number, range, email, URL, select, radio, checkboxes, true/false, color, date, image, file, WYSIWYG, oEmbed, link and map.
+* **Post Types & Taxonomies screens** — register and manage custom post types and taxonomies without writing a line of code.
+* **Location rules** — attach field groups to posts, pages, custom post types, taxonomy terms, users and options pages.
+
+= Or define it in code =
+
+* **Fluent field API** — define the same fields, post types and taxonomies in PHP.
+* **Versionable** — your whole content model lives in Git. Diff it, review it, roll it back.
 * **Testable** — field definitions are plain PHP objects, so you can unit-test them.
-* **Portable** — no "export/import" dance between environments. Deploy and it's there.
-* **No lock-in** — values are stored in standard post/term/user meta; nothing proprietary.
+* **No lock-in** — values are stored in standard WordPress meta; nothing proprietary.
 
 = Core features (free) =
 
-* **Fields in code** — a fluent API to define text, textarea, number, range, email, URL, select, radio, checkbox, date/time, color, image, file, oEmbed, map, link, WYSIWYG and computed fields.
-* **Custom post types & taxonomies** — registered from the same code-first API.
-* **Fields anywhere** — attach groups to posts, pages, custom post types, taxonomy terms, users and options pages.
+* **Fields anywhere** — posts, pages, custom post types, taxonomy terms, users and options pages.
 * **Blade templating** — render fields in Blade views with directives made for CtrlField.
 * **REST API** — read and write field values through a typed, permission-checked REST layer.
 * **Admin niceties** — admin columns, Quick Edit support and a dashboard overview.
@@ -39,10 +46,10 @@ It is built for developers who want the ergonomics of a modern framework (a flue
 
 A Pro license unlocks the advanced building blocks:
 
-* **Repeater**, **Gallery**, **Flexible Content** and **Clone** fields
+* **Repeater**, **Flexible Content** and **Clone** fields
 * **Relational fields** (post objects, relationships, taxonomy relations)
 * **Content Tables** — store large datasets in dedicated, indexed tables with a REST CRUD API
-* **Visual Builder** and **Global Blocks**
+* **Global Blocks**
 * **Page-builder integrations** — Elementor, Bricks and WooCommerce
 * **Outbound webhooks** on content changes
 
@@ -52,15 +59,19 @@ Learn more at [ctrlcheese.de](https://ctrlcheese.de/ctrlfield). The free plugin 
 
 1. Upload the plugin to `/wp-content/plugins/ctrlfield`, or install it through **Plugins → Add New**.
 2. Activate it through the **Plugins** menu in WordPress.
-3. Define your fields, post types and taxonomies in your theme or a small plugin, using the CtrlField API. See the documentation at [ctrlcheese.de](https://ctrlcheese.de/ctrlfield).
+3. Open **CtrlField** in the admin menu and create your first field group, post type or taxonomy — no code required. Developers can instead define them in PHP; see the documentation at [ctrlcheese.de](https://ctrlcheese.de/ctrlfield).
 
 CtrlField requires **PHP 8.2+** and **WordPress 6.5+**.
 
 == Frequently Asked Questions ==
 
-= Do I configure fields in the admin? =
+= Can I set up fields without writing code? =
 
-No — CtrlField is code-first. You define fields, post types and taxonomies in PHP. That is the point: your content model lives in your codebase, not the database.
+Yes. Open the **CtrlField** menu in the admin and use the Visual Builder and Field Groups editor to create field groups, custom post types and taxonomies — no code required.
+
+= Can I define my content model in code instead? =
+
+Yes. CtrlField is fully code-first as well. Define fields, post types and taxonomies in PHP so your content model lives in your codebase and deploys with it. You can use the admin, use code, or mix both.
 
 = Where are field values stored? =
 
@@ -76,15 +87,20 @@ Yes. CtrlField registers standard post types, taxonomies and meta, so they work 
 
 = What does Pro add? =
 
-Repeater, Gallery, Flexible Content and Clone fields, relational fields, Content Tables, a visual builder, and Elementor / Bricks / WooCommerce integrations. The free plugin does not expire or nag.
+Repeater, Flexible Content and Clone fields, relational fields, Content Tables, Global Blocks, and Elementor / Bricks / WooCommerce integrations. The free plugin does not expire or nag.
 
 == Screenshots ==
 
-1. Defining a field group in code.
-2. The schema inspector.
+1. The Visual Builder — creating a content model in the admin.
+2. The Field Groups editor — adding fields without code.
 3. Fields rendered on a post edit screen.
+4. Defining the same field group in code.
+5. The schema inspector.
 
 == Changelog ==
+
+= 1.0.4 =
+* Documentation: the readme and installation steps now lead with the no-code admin workflow (Visual Builder, Field Groups editor, Post Types screens). No functional changes.
 
 = 1.0.3 =
 * Replaced heredoc syntax with standard strings and short echo tags with full tags, for wordpress.org coding standards.
