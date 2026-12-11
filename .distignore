@@ -47,3 +47,6 @@ psalm.xml
 # Contributor docs
 CONTRIBUTING.md
 .gitattributes
+
+# WordPress.org listing assets (screenshots/banner/icon) — not shipped in the plugin zip
+.wordpress-org
