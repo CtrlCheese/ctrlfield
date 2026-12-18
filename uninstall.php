@@ -6,7 +6,35 @@ if (! defined('WP_UNINSTALL_PLUGIN')) {
     exit;
 }
 
+wp_clear_scheduled_hook('ctrlfield_pro_license_refresh');
+wp_clear_scheduled_hook('ctrlfield_pro_weekly_purge');
+
+// Content stays unless the site chose to delete it (CtrlField → Settings).
+if (! get_option('ctrlfield_delete_data')) {
+    return;
+}
+
 global $wpdb;
+
+// Field groups, post types and settings made in the admin.
+foreach ([
+    'ctrlfield_ui_field_groups',
+    'ctrlfield_ui_post_types',
+    'ctrlfield_ui_taxonomies',
+    'ctrlfield_ui_post_types_flush',
+    'ctrlfield_cpt_menu_folder',
+    'ctrlfield_acf_compat',
+    'ctrlfield_acf_field_keys',
+    'ctrlfield_acf_group_map',
+    'ctrlfield_delete_data',
+    '_ctrlfield_rel_tables',
+    '_ctrlfield_pro_google_maps_api_key',
+    '_ctrlfield_pro_mapbox_api_key',
+    '_ctrlfield_pro_license_last_valid',
+] as $ctrlf_option) {
+    delete_option($ctrlf_option);
+}
+$wpdb->delete($wpdb->postmeta, ['meta_key' => '_ctrlfield_data_backup']);
 
 // Remove all field data stored in post, term, user and comment meta.
 $wpdb->delete($wpdb->postmeta,    ['meta_key' => '_ctrlfield_data']);
@@ -48,7 +76,6 @@ delete_option('_ctrlfield_pro_instance_id');
 delete_option('_ctrlfield_pro_license_cache');
 delete_option('_ctrlfield_pro_webhook_secret');
 delete_option('_ctrlf_pro_audit_log_db_version');
-wp_clear_scheduled_hook('ctrlfield_pro_weekly_purge');
 
 // Pro: drop all tables created by CtrlField (CCT tables, and the removed audit log's).
 // Table names come from the DB itself (not user input), but we validate format before use.

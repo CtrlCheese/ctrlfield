@@ -32,6 +32,7 @@ bin
 # Pro dev files (the Visual Builder ships only build/)
 pro/tests
 pro/bin
+pro/docs
 pro/phpunit.xml
 
 # Docs e meta
@@ -50,3 +51,8 @@ CONTRIBUTING.md
 
 # WordPress.org listing assets (screenshots/banner/icon) — not shipped in the plugin zip
 .wordpress-org
+
+# Hidden files of third-party packages (wordpress.org refuses them)
+.editorconfig
+.deepsource.toml
+.phpstorm.meta.php

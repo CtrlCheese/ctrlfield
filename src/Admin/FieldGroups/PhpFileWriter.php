@@ -70,7 +70,7 @@ final class PhpFileWriter
             return self::ERR_NO_FOLDER;
         }
 
-        return (is_dir($dir) ? is_writable($dir) : is_writable(dirname($dir))) ? null : self::ERR_NOT_WRITABLE;
+        return (is_dir($dir) ? is_writable($dir) : is_writable(dirname($dir))) ? null : self::ERR_NOT_WRITABLE; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- only asks; WP_Filesystem needs credentials
     }
 
     public function path(string $key): ?string
@@ -110,13 +110,13 @@ final class PhpFileWriter
         $code = (string) preg_replace('/^<\?php[ \t]*\R/', "<?php\n" . self::MARKER . "\n", $code, 1);
 
         $dir = dirname($path);
-        if (! is_dir($dir) && ! @mkdir($dir, 0755, true)) {
+        if (! is_dir($dir) && ! wp_mkdir_p($dir)) {
             throw new \RuntimeException(self::ERR_FAILED);
         }
         // Written next to the target and renamed: a half-written file is never loaded.
         $tmp = $dir . '/.' . $key . '.php.' . bin2hex(random_bytes(4)) . '.tmp';
-        if (@file_put_contents($tmp, $code, LOCK_EX) === false || ! @rename($tmp, $path)) {
-            @unlink($tmp);
+        if (@file_put_contents($tmp, $code, LOCK_EX) === false || ! @rename($tmp, $path)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- atomic replace
+            wp_delete_file($tmp);
             throw new \RuntimeException(self::ERR_FAILED);
         }
 

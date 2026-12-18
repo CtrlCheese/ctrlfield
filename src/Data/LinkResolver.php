@@ -33,7 +33,7 @@ final class LinkResolver
 
         if ($url !== null && $url !== '') {
             // A fragment typed after the address ("…/contact/#form") is kept.
-            $fragment = (string) (parse_url((string) ($link['url'] ?? ''), PHP_URL_FRAGMENT) ?? '');
+            $fragment = (string) (wp_parse_url((string) ($link['url'] ?? ''), PHP_URL_FRAGMENT) ?? '');
             $link['url'] = $fragment !== '' ? $url . '#' . $fragment : $url;
         }
 

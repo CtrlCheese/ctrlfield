@@ -102,12 +102,8 @@ final class FieldGroupsPage
         <a href="<?php echo esc_url($this->url(['action' => 'new'])); ?>" class="page-title-action"><?php esc_html_e('Add New Field Group', 'ctrlfield'); ?></a>
         <?php if (has_action('admin_post_ctrlfield_acf_import')): // Pro importer is running ?>
             <a href="<?php echo esc_url(add_query_arg(['page' => 'ctrlfield-acf-import'], admin_url('admin.php'))); ?>" class="page-title-action"><?php esc_html_e('Import from ACF', 'ctrlfield'); ?></a>
-        <?php elseif ($this->hasAcfGroups()): ?>
-            <?php // Pro code present: its license page; Free download: the product page.
-            $proUrl = defined('CTRLFIELD_PRO_VERSION')
-                ? add_query_arg(['page' => 'ctrlfield-pro-license'], admin_url('admin.php'))
-                : 'https://ctrlcheese.de/ctrlfield'; ?>
-            <a href="<?php echo esc_url($proUrl); ?>" class="page-title-action" title="<?php esc_attr_e('Importing ACF field groups and their values is a CtrlField Pro feature.', 'ctrlfield'); ?>"><?php esc_html_e('Import from ACF (Pro)', 'ctrlfield'); ?></a>
+        <?php elseif (defined('CTRLFIELD_PRO_VERSION') && $this->hasAcfGroups()): // Pro build without a valid license ?>
+            <a href="<?php echo esc_url(add_query_arg(['page' => 'ctrlfield-pro-license'], admin_url('admin.php'))); ?>" class="page-title-action" title="<?php esc_attr_e('Importing ACF field groups and their values is a CtrlField Pro feature.', 'ctrlfield'); ?>"><?php esc_html_e('Import from ACF (Pro)', 'ctrlfield'); ?></a>
         <?php endif; ?>
         <hr class="wp-header-end">
         <p class="description">
@@ -118,7 +114,11 @@ final class FieldGroupsPage
                     '<code>' . esc_html($this->relativePath($this->repo->directory())) . '</code>'
                 ); ?>
             <?php else: ?>
-                <?php esc_html_e('The JSON folder cannot be written on this server, so groups are saved in the database.', 'ctrlfield'); ?>
+                <?php printf(
+                    /* translators: %s: folder path */
+                    esc_html__('Groups are saved in the database. To keep them as files you can commit to git, create the folder %s and make it writable.', 'ctrlfield'),
+                    '<code>' . esc_html($this->relativePath($this->repo->directory())) . '</code>'
+                ); ?>
             <?php endif; ?>
         </p>
         <?php $this->renderNotice(); ?>
@@ -227,6 +227,13 @@ final class FieldGroupsPage
             $errors = $group['_errors'];
         }
 
+        $usedTypes = [];
+        array_walk_recursive($values, static function ($value, $name) use (&$usedTypes): void {
+            if ($name === 'type' && is_string($value)) {
+                $usedTypes[] = $value;
+            }
+        });
+
         $config = [
             'group'           => $values,
             'types'           => $this->typesConfig(),
@@ -309,8 +316,12 @@ final class FieldGroupsPage
                                             <?php foreach ($this->typeCategories() as $category => $types): ?>
                                                 <optgroup label="<?php echo esc_attr($category); ?>">
                                                     <?php foreach ($types as $type):
-                                                        $t = $config['types'][$type]; ?>
-                                                        <option value="<?php echo esc_attr($type); ?>" <?php disabled(! $t['available']); ?>><?php echo esc_html($t['label'] . ($t['pro'] && ! $t['available'] ? ' (Pro)' : '')); ?></option>
+                                                        $t = $config['types'][$type];
+                                                        // A type this build does not have is only listed for a group that already uses it.
+                                                        if (! $t['available'] && ! in_array($type, $usedTypes, true)) {
+                                                            continue;
+                                                        } ?>
+                                                        <option value="<?php echo esc_attr($type); ?>" <?php disabled(! $t['available']); ?>><?php echo esc_html($t['label']); ?></option>
                                                     <?php endforeach; ?>
                                                 </optgroup>
                                             <?php endforeach; ?>
@@ -341,8 +352,10 @@ final class FieldGroupsPage
             <fieldset class="ctrlf-fg-where">
                 <label><input type="radio" :value="false" :checked="!group.library" @change="group.library = false; if (!group.location.length) addRule()">
                     <?php esc_html_e('Show this group where all of these rules match', 'ctrlfield'); ?></label>
+                <?php if (Field::hasProFactory('clone') || ! empty($values['library'])): // only Clone fields use library groups ?>
                 <label><input type="radio" :value="true" :checked="group.library" @change="group.library = true">
                     <?php esc_html_e('Nowhere on its own — a library group, reused in other groups with a Clone field', 'ctrlfield'); ?></label>
+                <?php endif; ?>
             </fieldset>
             <div x-show="!group.library">
             <table class="widefat" style="max-width:960px;margin-top:8px">

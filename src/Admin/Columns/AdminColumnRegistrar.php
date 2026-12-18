@@ -161,7 +161,7 @@ final class AdminColumnRegistrar
             FieldType::CHECKBOX  => $this->formatCheckbox($field, $value),
 
             FieldType::LINK      => $this->formatLink($value),
-            FieldType::WYSIWYG   => esc_html(mb_substr(strip_tags((string) $value), 0, 80)),
+            FieldType::WYSIWYG   => esc_html(mb_substr(wp_strip_all_tags((string) $value), 0, 80)),
 
             FieldType::REPEATER,
             FieldType::GROUP     => $this->formatCount($value),

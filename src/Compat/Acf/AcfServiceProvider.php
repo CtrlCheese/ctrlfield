@@ -13,7 +13,23 @@ use CtrlField\Bootstrap\ServiceProvider;
  */
 final class AcfServiceProvider extends ServiceProvider
 {
+    /** The switch in CtrlField → Settings. */
+    public const OPTION = 'ctrlfield_acf_compat';
+
     public function register(): void {}
+
+    /**
+     * Off unless the site turns it on, since these functions carry ACF's names.
+     * The Pro build, which imports from ACF, has it on by default.
+     */
+    public static function isEnabled(): bool
+    {
+        $enabled = defined('CTRLFIELD_ACF_COMPAT')
+            ? (bool) constant('CTRLFIELD_ACF_COMPAT')
+            : (bool) get_option(self::OPTION, defined('CTRLFIELD_PRO_VERSION'));
+
+        return (bool) apply_filters('ctrlfield/acf_compat', $enabled);
+    }
 
     public function boot(): void
     {
@@ -27,7 +43,7 @@ final class AcfServiceProvider extends ServiceProvider
 
     public function loadApi(): void
     {
-        if (AcfApi::isRealAcf() || ! apply_filters('ctrlfield/acf_compat', true)) {
+        if (AcfApi::isRealAcf() || ! self::isEnabled()) {
             return;
         }
 

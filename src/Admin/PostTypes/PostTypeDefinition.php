@@ -195,7 +195,7 @@ final class PostTypeDefinition
     private static function text(mixed $value): string
     {
         // Plain text only: labels end up in admin menus and titles.
-        return trim(preg_replace('/\s+/', ' ', strip_tags((string) $value)) ?? '');
+        return trim(preg_replace('/\s+/', ' ', wp_strip_all_tags((string) $value)) ?? '');
     }
 
     private static function bool(mixed $value): bool

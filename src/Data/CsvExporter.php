@@ -73,7 +73,7 @@ final class CsvExporter
         string $postStatus = 'any',
     ): void {
         foreach ($this->export($postType, $fieldKeys, $postStatus) as $row) {
-            fwrite($handle, $row);
+            fwrite($handle, $row); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CSV stream
         }
     }
 
@@ -136,11 +136,11 @@ final class CsvExporter
     /** @param array<int, mixed> $row */
     private function encodeRow(array $row): string
     {
-        $handle = fopen('php://temp', 'r+');
+        $handle = fopen('php://temp', 'r+'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- memory stream
         fputcsv($handle, array_map(static fn ($cell): string => self::protect((string) $cell), $row), ',', '"', '');
         rewind($handle);
         $line = (string) stream_get_contents($handle);
-        fclose($handle);
+        fclose($handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- memory stream
         return $line;
     }
 }

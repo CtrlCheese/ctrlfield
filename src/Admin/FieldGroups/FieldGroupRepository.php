@@ -47,7 +47,11 @@ final class FieldGroupRepository
         return rtrim((string) apply_filters('ctrlfield/json_path', $path), '/\\');
     }
 
-    /** Can groups be saved as files? */
+    /**
+     * Can groups be saved as files? Only when the site asks for it: the folder
+     * exists, or its path is set. Otherwise groups go to the database, because a
+     * folder made inside a theme is deleted when that theme is updated.
+     */
     public function canWriteFiles(): bool
     {
         // Honours DISALLOW_FILE_MODS (read-only deployments).
@@ -56,8 +60,12 @@ final class FieldGroupRepository
         }
 
         $dir = $this->directory();
+        if (is_dir($dir)) {
+            return is_writable($dir); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- only asks; WP_Filesystem needs credentials
+        }
+        $configured = $this->path !== null || defined('CTRLFIELD_JSON_PATH') || has_filter('ctrlfield/json_path');
 
-        return is_dir($dir) ? is_writable($dir) : is_writable(dirname($dir));
+        return $configured && is_writable(dirname($dir)); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- only asks; WP_Filesystem needs credentials
     }
 
     /**

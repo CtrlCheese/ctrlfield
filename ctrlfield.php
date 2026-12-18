@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       CtrlField
  * Plugin URI:        https://ctrlcheese.de/ctrlfield
- * Description:       Code-first custom fields, CPTs and taxonomies for WordPress. A Pro license unlocks flexible content, relational fields, the visual builder and more.
- * Version:           1.0.4
+ * Description:       Create custom fields, post types and taxonomies in the WordPress admin, without code. Developers can also define them in PHP.
+ * Version:           1.0.5
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            CtrlCheese
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
-define('CTRLFIELD_VERSION', '1.0.4');
+define('CTRLFIELD_VERSION', '1.0.5');
 define('CTRLFIELD_MIN_PHP', '8.2');
 define('CTRLFIELD_MIN_WP', '6.5');
 define('CTRLFIELD_PATH', plugin_dir_path(__FILE__));
@@ -97,7 +97,7 @@ add_action('plugins_loaded', static function (): void {
   \CtrlField\Bootstrap\BootManager::boot();
 });
 
-// Pro features (pro/) are unlocked by a license. The public Free build ships without pro/.
+// Only the separate Pro build contains pro/.
 if (is_readable(CTRLFIELD_PATH . 'pro/bootstrap.php')) {
   require_once CTRLFIELD_PATH . 'pro/bootstrap.php';
 }

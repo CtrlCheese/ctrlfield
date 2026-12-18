@@ -61,7 +61,7 @@ final class JsonFolderGuard
      */
     public static function protect(string $dir): bool
     {
-        if (! is_dir($dir) || ! is_writable($dir)) {
+        if (! is_dir($dir) || ! is_writable($dir)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- only asks; WP_Filesystem needs credentials
             return self::isProtected($dir);
         }
         $wrote = false;
@@ -99,7 +99,7 @@ final class JsonFolderGuard
     /** The nginx rule that denies the folder, for the server block. */
     public static function nginxRule(string $url): string
     {
-        $path = (string) (parse_url($url, PHP_URL_PATH) ?? '/');
+        $path = (string) (wp_parse_url($url, PHP_URL_PATH) ?? '/');
 
         return 'location ^~ ' . rtrim($path, '/') . '/ { deny all; }';
     }

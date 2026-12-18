@@ -93,17 +93,13 @@ class ValidateCommand
         $issues = 0;
 
         foreach ($files as $file) {
-            $output = [];
-            $code   = 0;
-            exec(sprintf('php -l %s 2>&1', escapeshellarg($file)), $output, $code);
-
             $relative = basename($file);
 
-            if ($code === 0) {
+            try {
+                token_get_all((string) file_get_contents($file), TOKEN_PARSE); // parses, does not run the file
                 \WP_CLI::log("✓ schema/{$relative} — valid PHP");
-            } else {
-                $error = implode(' ', $output);
-                \WP_CLI::log("✗ schema/{$relative} — {$error}");
+            } catch (\ParseError $e) {
+                \WP_CLI::log("✗ schema/{$relative} — {$e->getMessage()} on line {$e->getLine()}");
                 $issues++;
             }
         }

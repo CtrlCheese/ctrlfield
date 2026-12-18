@@ -298,7 +298,7 @@ final class PhpCodeWriter
 
         $dir = dirname($path);
         if (! is_dir($dir)) {
-            mkdir($dir, 0755, true);
+            wp_mkdir_p($dir);
         }
 
         file_put_contents($path, $code);

@@ -40,7 +40,7 @@ final class CsvImporter
     ): array {
         $stats = ['updated' => 0, 'created' => 0, 'skipped' => 0, 'errors' => []];
 
-        $handle = @fopen($filePath, 'r');
+        $handle = @fopen($filePath, 'r'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streamed row by row
         if ($handle === false) {
             $stats['errors'][] = "Cannot open file: {$filePath}";
             return $stats;
@@ -91,7 +91,7 @@ final class CsvImporter
                 }
             }
         } finally {
-            fclose($handle);
+            fclose($handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed row by row
         }
 
         return $stats;

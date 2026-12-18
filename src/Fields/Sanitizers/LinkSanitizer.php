@@ -138,8 +138,8 @@ final class LinkSanitizer implements SanitizerInterface
         }
 
         $home     = (string) home_url('/');
-        $homeHost = (string) parse_url($home, PHP_URL_HOST);
-        $host     = parse_url($url, PHP_URL_HOST);
+        $homeHost = (string) wp_parse_url($home, PHP_URL_HOST);
+        $host     = wp_parse_url($url, PHP_URL_HOST);
         $relative = str_starts_with($url, '/') && ! str_starts_with($url, '//');
 
         if (! $relative && (! is_string($host) || strcasecmp($host, $homeHost) !== 0)) {
@@ -179,6 +179,6 @@ final class LinkSanitizer implements SanitizerInterface
         if (function_exists('sanitize_text_field')) {
             return sanitize_text_field($value);
         }
-        return htmlspecialchars(strip_tags(trim($value)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars(wp_strip_all_tags(trim($value)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 }
