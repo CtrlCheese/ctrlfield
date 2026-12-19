@@ -43,7 +43,7 @@ CtrlField is a deterministic, PHP-first schema layer. The database stores values
 **Composer** (Bedrock and other Composer-based projects):
 
 ```bash
-composer require ctrlcheese/ctrlfield
+composer require composer/installers ctrlcheese/ctrlfield
 wp plugin activate ctrlfield
 ```
 
@@ -196,7 +196,7 @@ Full list and OR groups (`whereAny()`): `docs/getting-started/location-rules.mdx
 
 ## Field groups without code
 
-**CtrlField → Field Groups** creates groups with a form. Each group is saved as a JSON file in `<theme>/ctrlfield-json/` (or the database on read-only servers), so it is versioned and deployed with the theme. Groups defined in PHP take precedence and are listed read-only; any JSON group can be exported to PHP, or saved straight into your schema folder as a `.php` file.
+**CtrlField → Field Groups** creates groups with a form. Groups are saved in the database, or as JSON files once you create the folder `<theme>/ctrlfield-json/`, so it is versioned and deployed with the theme. Groups defined in PHP take precedence and are listed read-only; any JSON group can be exported to PHP, or saved straight into your schema folder as a `.php` file.
 
 **Private by default, on any server.** Group files are saved as `<key>.json.php`: one `<?php return; ?>` line, then readable JSON. Opened in a browser, a file prints nothing, on Apache, nginx, LiteSpeed and IIS alike, with no server configuration. A `.htaccess`, a `web.config` and an `index.php` are added as a second layer, and **Schema Inspector → Health** and **Tools → Site Health** warn you if a file can still be downloaded. Exported PHP files start with `defined('ABSPATH') || exit;`, so opening one in a browser does nothing either.
 

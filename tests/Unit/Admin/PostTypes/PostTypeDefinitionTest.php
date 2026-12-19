@@ -79,7 +79,7 @@ final class PostTypeDefinitionTest extends TestCase
         self::assertArrayHasKey('plural', $errors);
 
         [$def] = PostTypeDefinition::fromInput($this->validInput(['plural' => '<script>x</script>Events  &  Talks']));
-        self::assertSame('xEvents & Talks', $def?->plural);
+        self::assertSame('Events & Talks', $def?->plural);
     }
 
     public function test_unknown_supports_and_bad_icon(): void

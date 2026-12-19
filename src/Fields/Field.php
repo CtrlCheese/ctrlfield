@@ -340,7 +340,7 @@ final class Field
         return new RelationshipField($key);
     }
 
-    /** Location picker — OpenStreetMap, Google Maps or Mapbox. */
+    /** Location picker (OpenStreetMap). */
     public static function map(string $key): MapField
     {
         return new MapField($key);

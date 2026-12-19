@@ -126,7 +126,7 @@ class SanitizationStage implements StageInterface
             // C-6: Code — strip all tags; stored as text, escaped on output
             FieldType::CODE => function_exists('sanitize_textarea_field')
                 ? sanitize_textarea_field((string) $value)
-                : strip_tags((string) $value),
+                : wp_strip_all_tags((string) $value),
             // C-1 / C-2: UI-only fields — never appear in payload, passthrough
             FieldType::TAB,
             FieldType::ACCORDION,
@@ -273,7 +273,7 @@ class SanitizationStage implements StageInterface
         if (function_exists('sanitize_textarea_field')) {
             return sanitize_textarea_field($value);
         }
-        return htmlspecialchars(strip_tags(trim($value)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars(wp_strip_all_tags(trim($value)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
     /**
@@ -309,7 +309,7 @@ class SanitizationStage implements StageInterface
         if (function_exists('sanitize_text_field')) {
             return sanitize_text_field($value);
         }
-        return htmlspecialchars(strip_tags(trim($value)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars(wp_strip_all_tags(trim($value)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
     private static function sanitizeEmail(string $value): string
@@ -335,6 +335,6 @@ class SanitizationStage implements StageInterface
         if (function_exists('wp_kses_post')) {
             return wp_kses_post($value);
         }
-        return strip_tags($value, ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'a', 'h1', 'h2', 'h3', 'h4']);
+        return strip_tags($value, ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'a', 'h1', 'h2', 'h3', 'h4']); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- keeps the allowed tags; fallback without wp_kses
     }
 }

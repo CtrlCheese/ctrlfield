@@ -109,6 +109,25 @@ final class FieldGroupRepositoryTest extends TestCase
         $this->assertSame('Protected', $repo->get('hero')['title']);
     }
 
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function test_theme_folder_is_used_only_when_the_site_made_it(): void
+    {
+        $GLOBALS['_ctrlf_theme'] = $this->dir;
+        eval('function get_stylesheet_directory(): string { return $GLOBALS["_ctrlf_theme"]; } function has_filter(string $hook): bool { return false; }');
+        mkdir($this->dir);
+        $repo = new FieldGroupRepository();
+
+        $this->assertSame(FieldGroupRepository::SOURCE_OPTION, $repo->save($this->group('hero')));
+        $this->assertDirectoryDoesNotExist($this->dir . '/ctrlfield-json');
+
+        mkdir($this->dir . '/ctrlfield-json');
+        $this->assertSame(FieldGroupRepository::SOURCE_FILE, $repo->save($this->group('hero')));
+
+        array_map('unlink', glob($this->dir . '/ctrlfield-json/{,.}[!.]*', GLOB_BRACE) ?: []);
+        rmdir($this->dir . '/ctrlfield-json');
+    }
+
     public function test_falls_back_to_the_database_when_the_folder_is_read_only(): void
     {
         mkdir($this->dir);

@@ -452,6 +452,16 @@ if (! function_exists('wp_json_encode')) {
 }
 
 if (! function_exists('wp_mkdir_p')) {
+    function wp_strip_all_tags(string $text, bool $breaks = false): string
+    {
+        return trim(strip_tags((string) preg_replace('@<(script|style)[^>]*?>.*?</\\1>@si', '', $text)));
+    }
+
+    function wp_parse_url(string $url, int $component = -1): mixed
+    {
+        return parse_url($url, $component);
+    }
+
     function wp_mkdir_p(string $target): bool
     {
         return is_dir($target) || @mkdir($target, 0777, true);

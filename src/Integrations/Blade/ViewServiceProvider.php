@@ -79,15 +79,9 @@ class ViewServiceProvider extends ServiceProvider
 
     private function makeCompiler(): BladeCompiler
     {
-        $cachePath = $this->resolveCachePath();
-
-        if (! is_dir($cachePath)) {
-            mkdir($cachePath, 0755, true);
-        }
-
         return new BladeCompiler(
             new Filesystem(),
-            $cachePath,
+            $this->resolveCachePath(), // created by the compiler with the first template
             '',
             false, // do not require the cache directory to exist
         );
@@ -95,8 +89,8 @@ class ViewServiceProvider extends ServiceProvider
 
     private function resolveCachePath(): string
     {
-        if (defined('WP_CONTENT_DIR')) {
-            return WP_CONTENT_DIR . '/cache/ctrlfield/blade';
+        if (function_exists('wp_get_upload_dir')) {
+            return wp_get_upload_dir()['basedir'] . '/ctrlfield/blade';
         }
 
         return sys_get_temp_dir() . '/ctrlfield-blade';

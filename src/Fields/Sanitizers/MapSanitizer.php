@@ -46,7 +46,7 @@ final class MapSanitizer
             'zoom'    => max(1,      min(20,    $zoom)),
             'address' => function_exists('sanitize_text_field')
                 ? sanitize_text_field($addr)
-                : htmlspecialchars(strip_tags(trim($addr)), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                : htmlspecialchars(wp_strip_all_tags(trim($addr)), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
         ];
     }
 }

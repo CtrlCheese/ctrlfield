@@ -29,7 +29,7 @@ Then **deactivate ACF**. While both run, every field appears twice and `get_fiel
 
 ## 2. Templates keep working (Free)
 
-When ACF is not active, CtrlField defines ACF's functions:
+Turn on **CtrlField → Settings → ACF template functions** (on by default in Pro). When ACF is not active, CtrlField then defines ACF's functions:
 
 | Function | Notes |
 |---|---|
@@ -41,7 +41,7 @@ When ACF is not active, CtrlField defines ACF's functions:
 
 `$post_id` accepts what ACF accepts: a post ID or object, `'option'`, `'user_1'`, `'term_5'`, `'category_5'`, `'comment_3'`, `WP_Term` / `WP_User` objects. Field keys (`field_5f2a…`) work too.
 
-Turn the functions off with `add_filter('ctrlfield/acf_compat', '__return_false');`.
+In code, set them with `define('CTRLFIELD_ACF_COMPAT', true);` (or `false`) in `wp-config.php`.
 
 ### Themes built on ACF (Flynt, Timber)
 

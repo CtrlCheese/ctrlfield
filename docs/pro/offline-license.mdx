@@ -1,6 +1,6 @@
 # Offline License
 
-An offline license is a JWT token that validates entirely on-device — no API call to LemonSqueezy, no internet required. Useful for air-gapped environments or sites that must work without external connectivity.
+An offline license is a JWT token that validates entirely on-device — no call to the license server, no internet required. Useful for air-gapped environments or sites that must work without external connectivity.
 
 ---
 
@@ -12,7 +12,7 @@ Define the constant in `wp-config.php`:
 define('CTRLFIELD_OFFLINE_TOKEN', 'your-jwt-token-here');
 ```
 
-CtrlField detects this constant at boot and skips the LemonSqueezy validation flow. The license settings page shows **"Active (Offline)"**.
+CtrlField detects this constant at boot and skips the online license check. The license settings page shows **"Active (Offline)"**.
 
 ---
 
@@ -43,7 +43,7 @@ If validation fails, Pro features are disabled and the settings page shows the s
 
 ## Local, dev and staging sites
 
-One license covers the live site **and** its local, dev and staging copies. On those, the key is checked with LemonSqueezy (it must be a real CtrlField Pro key) but no activation is used: only the live site counts.
+One license covers the live site **and** its local, dev and staging copies. On those, the key is checked with the license server (it must be a real CtrlField Pro key) but no activation is used: only the live site counts.
 
 A site counts as non-production when:
 

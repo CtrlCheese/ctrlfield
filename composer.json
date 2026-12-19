@@ -1,11 +1,10 @@
 {
     "name": "ctrlcheese/ctrlfield",
-    "description": "Code-first custom fields, CPTs and taxonomies for WordPress, with license-unlocked Pro features.",
+    "description": "Custom fields, post types and taxonomies for WordPress, made in the admin or in PHP.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.2",
-        "composer/installers": "^2.3",
         "illuminate/support": "^11.0",
         "illuminate/view": "^11.0",
         "psr/container": "^2.0"
@@ -36,8 +35,7 @@
         },
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "digitalrevolution/php-codesniffer-baseline": true,
-            "composer/installers": true
+            "digitalrevolution/php-codesniffer-baseline": true
         }
     },
     "minimum-stability": "stable",
@@ -53,7 +51,6 @@
             "parallel": false,
             "exclude_from_copy": {
                 "packages": [
-                    "composer/installers",
                     "psr/container",
                     "psr/clock",
                     "psr/simple-cache"
