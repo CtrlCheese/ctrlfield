@@ -27,4 +27,5 @@
 /pro/tests            export-ignore
 /pro/bin              export-ignore
 /pro/docs             export-ignore
+/pro/server           export-ignore
 /pro/phpunit.xml      export-ignore
