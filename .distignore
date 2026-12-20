@@ -33,6 +33,7 @@ bin
 pro/tests
 pro/bin
 pro/docs
+pro/server
 pro/phpunit.xml
 
 # Docs e meta

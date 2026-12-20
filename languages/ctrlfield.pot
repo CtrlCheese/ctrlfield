@@ -260,10 +260,6 @@ msgstr ""
 msgid "Webhook (Optional)"
 msgstr ""
 
-#: pro/src/Admin/LicenseSettingsPage.php:279
-msgid "To receive real-time license revocation events, add this webhook in your LemonSqueezy dashboard."
-msgstr ""
-
 #: pro/src/Admin/LicenseSettingsPage.php:283
 msgid "Webhook URL"
 msgstr ""
