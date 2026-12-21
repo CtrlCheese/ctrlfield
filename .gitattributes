@@ -29,3 +29,6 @@
 /pro/docs             export-ignore
 /pro/server           export-ignore
 /pro/phpunit.xml      export-ignore
+
+# Shell scripts must keep LF, or bash fails on Windows checkouts.
+*.sh text eol=lf

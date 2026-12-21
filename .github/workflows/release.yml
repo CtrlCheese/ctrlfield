@@ -7,7 +7,10 @@
 #   - public  repo (CtrlCheese/ctrlfield):     no pro/ in the tree    → Free build
 # Same slug, same asset name; the two come from different repos.
 #
-# Tag to release:  git tag v1.0.1 && git push origin v1.0.1
+# In the public repo the same Free build is also sent to wordpress.org (SVN),
+# once the secrets SVN_USERNAME and SVN_PASSWORD exist there.
+#
+# Release:  bin/release.sh 1.0.6 --push   (sets the version, commits, tags)
 name: Release
 
 on:
@@ -31,9 +34,10 @@ jobs:
           tag="${GITHUB_REF_NAME#v}"
           header="$(sed -n "s/.*Version:[[:space:]]*//p" ctrlfield.php | head -1 | tr -d '[:space:]')"
           const="$(sed -n "s/.*CTRLFIELD_VERSION'[, ]*'\([^']*\)'.*/\1/p" ctrlfield.php | head -1)"
-          echo "tag=$tag  header=$header  const=$const"
-          if [ "$tag" != "$header" ] || [ "$tag" != "$const" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME must match the plugin header ($header) and CTRLFIELD_VERSION ($const)."
+          stable="$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '[:space:]')"
+          echo "tag=$tag  header=$header  const=$const  stable=$stable"
+          if [ "$tag" != "$header" ] || [ "$tag" != "$const" ] || [ "$tag" != "$stable" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME must match the plugin header ($header), CTRLFIELD_VERSION ($const) and the readme Stable tag ($stable)."
             exit 1
           fi
 
@@ -73,3 +77,28 @@ jobs:
           files: ctrlfield.zip
           generate_release_notes: true
           fail_on_unmatched_files: true
+
+      # Public repo only (the Free build): wordpress.org serves it to every site
+      # that has CtrlField from the plugin directory. SVN_USERNAME is the
+      # wordpress.org username, SVN_PASSWORD the SVN password from the profile
+      # (Account & Security), not the login password.
+      - name: Send to wordpress.org
+        if: ${{ hashFiles('pro/**') == '' }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::notice::SVN_USERNAME / SVN_PASSWORD not set: not sent to wordpress.org."
+            echo "SKIP_WPORG=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Deploy to wordpress.org SVN
+        if: ${{ hashFiles('pro/**') == '' && env.SKIP_WPORG != '1' }}
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ctrlfield
+          BUILD_DIR: dist/ctrlfield   # exactly the zip above, Update URI removed
+          ASSETS_DIR: .wordpress-org
