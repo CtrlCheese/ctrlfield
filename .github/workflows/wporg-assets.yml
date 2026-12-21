@@ -1,0 +1,39 @@
+# Public repo only: when readme.txt or the listing images (.wordpress-org/)
+# change on main, update them on wordpress.org without a new version. A
+# change to the plugin code itself waits for the next tag (release.yml).
+# Needs the secrets SVN_USERNAME and SVN_PASSWORD in CtrlCheese/ctrlfield.
+name: wordpress.org readme and assets
+
+on:
+  push:
+    branches: [main]
+    paths: ['readme.txt', '.wordpress-org/**']
+
+concurrency: wporg-assets
+
+jobs:
+  assets:
+    if: github.repository == 'CtrlCheese/ctrlfield'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Credentials present?
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::notice::SVN_USERNAME / SVN_PASSWORD not set: nothing sent to wordpress.org."
+            echo "SKIP_WPORG=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Update readme and assets on wordpress.org
+        if: env.SKIP_WPORG != '1'
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ctrlfield
+          ASSETS_DIR: .wordpress-org
+          IGNORE_OTHER_FILES: true
