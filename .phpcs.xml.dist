@@ -13,6 +13,8 @@
     <exclude-pattern>/pro/tests/*</exclude-pattern>
     <exclude-pattern>/pro/vendor/*</exclude-pattern>
     <exclude-pattern>/docs/*</exclude-pattern>
+    <!-- Local demo with a simulated Stripe; never deployed. -->
+    <exclude-pattern>/pro/server/docker/*</exclude-pattern>
 
     <arg name="basepath" value="."/>
     <arg name="extensions" value="php"/>
